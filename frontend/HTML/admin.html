@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — Learna LMS</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+</head>
+<body>
+  <!-- MEMBER 1: Complete Admin / Instructor Portal -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <button type="button" class="brand" data-tab="dashboard">
+        <span class="brand-mark">L</span>
+        <span>Learna Admin</span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <button type="button" class="nav-link active" data-tab="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-tab="courses">Manage Courses</button>
+        <button type="button" class="nav-link" data-tab="evaluations">Assignments &amp; Grading</button>
+        <button type="button" class="nav-link" data-tab="profile">Profile</button>
+      </nav>
+      <div class="nav-user">
+        <div class="user-chip">
+          <div class="user-avatar" id="navAvatar">ID</div>
+          <div class="user-meta">
+            <span class="user-name" id="navUserName">Instructor</span>
+            <span class="user-role">Admin</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: Admin Dashboard -->
+    <section id="tab-dashboard" class="fade-view">
+      <div class="hero-banner">
+        <div>
+          <h1 id="adminWelcome">Welcome, Instructor!</h1>
+          <p>Create &amp; edit courses, add lessons, publish assignments, and evaluate student submissions in real time.</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-white" id="heroNewCourseBtn">+ Create Course</button>
+          <button type="button" class="btn btn-hero-outline" id="heroNewAsgBtn">+ New Assignment</button>
+        </div>
+      </div>
+
+      <div class="grid-4 stagger" id="adminStats" style="margin-bottom:26px;"></div>
+
+      <div class="grid-main-side">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Student Roster (Temp Store)</h2>
+              <p class="section-subtitle">Add, update enrollments, or remove students via API</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="openAddStudentBtn">+ Add Student</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Student</th><th>Email</th><th>Enrolled</th><th>Avg Progress</th><th>Actions</th></tr></thead>
+              <tbody id="rosterBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Pending Evaluations</h2>
+            <button type="button" class="btn btn-secondary btn-sm" data-tab="evaluations">Grade All</button>
+          </div>
+          <div id="pendingQueue" style="display:grid;gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Manage Courses & Lessons -->
+    <section id="tab-courses" class="fade-view" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" style="font-size:1.55rem;">Manage Courses &amp; Lessons</h1>
+          <p class="section-subtitle">Create, edit, delete courses, or append new lessons via API</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="openCreateCourseBtn">+ New Course</button>
+      </div>
+      <div id="adminCoursesGrid" class="grid-3 stagger"></div>
+    </section>
+
+    <!-- TAB 3: Assignments & Student Evaluations -->
+    <section id="tab-evaluations" class="fade-view" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" style="font-size:1.55rem;">Assignments &amp; Evaluations</h1>
+          <p class="section-subtitle">Publish assignments and grade student submissions</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="openCreateAsgBtn">+ Publish Assignment</button>
+      </div>
+
+      <div class="card" style="margin-bottom:24px;">
+        <h2 class="section-title" style="margin-bottom:14px;">Student Submissions</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Student</th><th>Assignment</th><th>File</th><th>Submitted</th><th>Status</th><th>Marks</th><th>Action</th></tr></thead>
+            <tbody id="submissionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom:14px;">Active Assignments</h2>
+        <div id="adminAssignmentsList" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Instructor Profile -->
+    <section id="tab-profile" class="fade-view" style="display:none;">
+      <div class="card" style="max-width:640px;margin:0 auto;">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title" style="font-size:1.45rem;">Instructor Profile</h1>
+            <p class="section-subtitle">Update your name, specialization, and bio via PUT /api/users/:id/profile</p>
+          </div>
+        </div>
+        <form id="profileForm">
+          <div class="form-group">
+            <label class="form-label" for="profName">Full Name</label>
+            <input class="form-input" type="text" id="profName" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profEmail">Email Address</label>
+            <input class="form-input" type="email" id="profEmail" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profSpec">Specialization / Expertise</label>
+            <input class="form-input" type="text" id="profSpec" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profBio">Bio / Description</label>
+            <textarea class="form-textarea" id="profBio"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Save Profile Changes</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create / Edit Course Modal -->
+  <div class="modal-backdrop" id="courseModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="section-title" id="courseModalTitle">Create Course</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="courseModal">&times;</button>
+      </div>
+      <form id="courseForm">
+        <input type="hidden" id="editCourseId" />
+        <div class="form-group"><label class="form-label" for="cTitle">Course Title</label><input class="form-input" type="text" id="cTitle" required /></div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label" for="cCategory">Category</label><select class="form-select" id="cCategory"><option>Web Development</option><option>Computer Science</option><option>Programming</option></select></div>
+          <div class="form-group"><label class="form-label" for="cLevel">Level</label><select class="form-select" id="cLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="cPrice">Course Price in ₹ (0 = Free)</label><input class="form-input" type="number" id="cPrice" min="0" value="0" /></div>
+        <div class="form-group"><label class="form-label" for="cDesc">Description</label><textarea class="form-textarea" id="cDesc" required></textarea></div>
+        <button type="submit" class="btn btn-primary btn-block">Save Course</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Lesson Modal -->
+  <div class="modal-backdrop" id="lessonModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="section-title">Add Lesson to Course</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="lessonModal">&times;</button>
+      </div>
+      <form id="lessonForm">
+        <input type="hidden" id="lessonCourseId" />
+        <div class="form-group"><label class="form-label" for="lTitle">Lesson Title</label><input class="form-input" type="text" id="lTitle" placeholder="e.g., Lesson 05: Async JS & Fetch API" required /></div>
+        <div class="form-group"><label class="form-label" for="lDuration">Duration</label><input class="form-input" type="text" id="lDuration" placeholder="e.g., 25 min" required /></div>
+        <div class="form-group"><label class="form-label" for="lContent">Lesson Content</label><textarea class="form-textarea" id="lContent" required></textarea></div>
+        <div class="form-group"><label class="form-label" for="lTakeaways">Takeaways (comma-separated)</label><input class="form-input" type="text" id="lTakeaways" placeholder="Promises, Async/Await, Error handling" /></div>
+        <button type="submit" class="btn btn-primary btn-block">Add Lesson</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Assignment Modal -->
+  <div class="modal-backdrop" id="asgModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="section-title">Publish New Assignment</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="asgModal">&times;</button>
+      </div>
+      <form id="asgForm">
+        <div class="form-group"><label class="form-label" for="aTitle">Assignment Title</label><input class="form-input" type="text" id="aTitle" required /></div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label" for="aCourse">Course</label><select class="form-select" id="aCourse" required></select></div>
+          <div class="form-group"><label class="form-label" for="aMarks">Max Marks</label><input class="form-input" type="number" id="aMarks" value="10" min="1" required /></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="aDue">Due Date</label><input class="form-input" type="date" id="aDue" value="2026-10-15" required /></div>
+        <div class="form-group"><label class="form-label" for="aDesc">Instructions</label><textarea class="form-textarea" id="aDesc" required></textarea></div>
+        <button type="submit" class="btn btn-primary btn-block">Publish Assignment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Student Modal -->
+  <div class="modal-backdrop" id="studentModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="section-title" id="studentModalTitle">Add Student</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="studentModal">&times;</button>
+      </div>
+      <form id="studentForm">
+        <input type="hidden" id="editStudentId" />
+        <div class="form-group"><label class="form-label" for="sName">Full Name</label><input class="form-input" type="text" id="sName" required /></div>
+        <div class="form-group"><label class="form-label" for="sEmail">Email</label><input class="form-input" type="email" id="sEmail" required /></div>
+        <div class="form-group">
+          <label class="form-label">Enrolled Courses (temporary session store)</label>
+          <div id="sCourseCheckboxes" style="display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--border);"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Student via API</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Evaluate Submission Modal -->
+  <div class="modal-backdrop" id="evalModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="section-title">Evaluate Submission</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="evalModal">&times;</button>
+      </div>
+      <form id="evalForm">
+        <input type="hidden" id="evalSubId" />
+        <div class="form-group"><label class="form-label">Student &amp; File</label><input class="form-input" type="text" id="evalStudentInfo" readonly /></div>
+        <div class="form-group"><label class="form-label" for="evalMarks">Marks Awarded</label><input class="form-input" type="number" id="evalMarks" min="0" required /></div>
+        <div class="form-group"><label class="form-label" for="evalFeedback">Instructor Feedback</label><textarea class="form-textarea" id="evalFeedback" placeholder="Write constructive feedback..." required></textarea></div>
+        <button type="submit" class="btn btn-primary btn-block">Save Evaluation</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../JavaScript/seed-bundle.js"></script>
+  <script src="../JavaScript/endpoints.js"></script>
+  <script src="../JavaScript/api.js"></script>
+  <script src="../JavaScript/admin.js"></script>
+</body>
+</html>
