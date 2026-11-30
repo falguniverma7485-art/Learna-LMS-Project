@@ -1,0 +1,14 @@
+[
+  {
+    "id": "pay-101",
+    "transactionId": "TXN-2026-84920",
+    "studentId": "usr-stu-1",
+    "studentName": "Gaurav Kumar",
+    "courseId": "CS202",
+    "courseTitle": "Data Structures & Algorithms",
+    "amount": 799,
+    "method": "UPI",
+    "status": "Paid",
+    "paidAt": "2026-09-15 14:20"
+  }
+]

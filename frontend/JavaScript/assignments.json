@@ -1,0 +1,38 @@
+[
+  {
+    "id": "asg-1",
+    "title": "HTML Assignment",
+    "courseId": "CS101",
+    "instructor": "Mr. Akash Gupta",
+    "dueDate": "2026-09-20",
+    "maxMarks": 10,
+    "description": "Build a semantic HTML5 portfolio structure with header, nav, sections, and accessible form elements."
+  },
+  {
+    "id": "asg-2",
+    "title": "CSS Flexbox Assignment",
+    "courseId": "CS101",
+    "instructor": "Mr. Akash Gupta",
+    "dueDate": "2026-09-25",
+    "maxMarks": 10,
+    "description": "Create a responsive 3-card pricing grid and sticky navbar using CSS Flexbox and smooth hover transitions."
+  },
+  {
+    "id": "asg-3",
+    "title": "DSA Searching & Arrays Lab",
+    "courseId": "CS202",
+    "instructor": "Instructor Dhairya",
+    "dueDate": "2026-10-02",
+    "maxMarks": 20,
+    "description": "Implement Binary Search and array rotation with O(log n) and O(n) time complexity analysis."
+  },
+  {
+    "id": "asg-4",
+    "title": "Java Loops & Conditionals Task",
+    "courseId": "CS303",
+    "instructor": "Instructor Dhairya",
+    "dueDate": "2026-10-10",
+    "maxMarks": 15,
+    "description": "Write a menu-driven Java console calculator using switch statements and while loops."
+  }
+]

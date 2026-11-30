@@ -1,0 +1,170 @@
+[
+  {
+    "id": "CS101",
+    "title": "Full Stack Web Development",
+    "category": "Web Development",
+    "level": "Beginner",
+    "instructor": "Mr. Akash Gupta",
+    "image": "../assets/web-development.jpeg",
+    "description": "Learn HTML, CSS, JavaScript and build modern responsive web applications.",
+    "lessons": [
+      {
+        "id": "web-l1",
+        "title": "Lesson 01: Introduction to HTML",
+        "duration": "18 min",
+        "content": "HTML stands for HyperText Markup Language. It is used to create the basic structure of a webpage.",
+        "takeaways": [
+          "HTML document boilerplate",
+          "Headings and paragraphs",
+          "Semantic structure"
+        ]
+      },
+      {
+        "id": "web-l2",
+        "title": "Lesson 02: HTML Elements and Tags",
+        "duration": "22 min",
+        "content": "HTML elements are created using tags. Tags tell the browser how different parts of a webpage should be displayed.",
+        "takeaways": [
+          "Links and images",
+          "Ordered and unordered lists",
+          "Accessible form tags"
+        ]
+      },
+      {
+        "id": "web-l3",
+        "title": "Lesson 03: Introduction to CSS",
+        "duration": "24 min",
+        "content": "CSS stands for Cascading Style Sheets. It is used to style and design HTML webpages.",
+        "takeaways": [
+          "CSS selectors and specificity",
+          "Box model properties",
+          "Linking external stylesheets"
+        ]
+      },
+      {
+        "id": "web-l4",
+        "title": "Lesson 04: CSS Styling & Fluid Animations",
+        "duration": "26 min",
+        "content": "Use Flexbox, CSS Grid, smooth cubic-bezier transitions, and keyframe animations to craft responsive UIs.",
+        "takeaways": [
+          "Flexbox and Grid alignment",
+          "Smooth hover elevations",
+          "Responsive media queries"
+        ]
+      }
+    ],
+    "price": 0
+  },
+  {
+    "id": "CS202",
+    "title": "Data Structures & Algorithms",
+    "category": "Computer Science",
+    "level": "Intermediate",
+    "instructor": "Instructor Dhairya",
+    "image": "../assets/dsa.jpeg",
+    "description": "Learn important data structures and algorithms step by step to write efficient code.",
+    "lessons": [
+      {
+        "id": "dsa-l1",
+        "title": "Lesson 01: Introduction to Data Structures",
+        "duration": "20 min",
+        "content": "Data structures are ways of organizing and storing data so that it can be accessed and processed efficiently.",
+        "takeaways": [
+          "Linear vs non-linear structures",
+          "Big-O time complexity",
+          "Choosing the right structure"
+        ]
+      },
+      {
+        "id": "dsa-l2",
+        "title": "Lesson 02: Arrays",
+        "duration": "25 min",
+        "content": "An array is a collection of elements stored in contiguous memory locations. Each element can be accessed using its index.",
+        "takeaways": [
+          "Creation and O(1) indexing",
+          "Traversal and insertion",
+          "Two-pointer patterns"
+        ]
+      },
+      {
+        "id": "dsa-l3",
+        "title": "Lesson 03: Searching Algorithms",
+        "duration": "22 min",
+        "content": "Searching algorithms are used to find a particular element from a collection of data.",
+        "takeaways": [
+          "Linear Search O(n)",
+          "Binary Search O(log n)",
+          "Sorted array preconditions"
+        ]
+      },
+      {
+        "id": "dsa-l4",
+        "title": "Lesson 04: Sorting Algorithms",
+        "duration": "28 min",
+        "content": "Compare elementary sorts with divide-and-conquer algorithms like Merge Sort and Quick Sort.",
+        "takeaways": [
+          "Bubble and Insertion Sort",
+          "Merge Sort O(n log n)",
+          "Stability and space trade-offs"
+        ]
+      }
+    ],
+    "price": 799
+  },
+  {
+    "id": "CS303",
+    "title": "Java Programming",
+    "category": "Programming",
+    "level": "Beginner",
+    "instructor": "Instructor Dhairya",
+    "image": "../assets/java.jpeg",
+    "description": "Learn Java programming from the basics: JVM, data types, control flow, and object-oriented principles.",
+    "lessons": [
+      {
+        "id": "java-l1",
+        "title": "Lesson 01: Introduction to Java",
+        "duration": "18 min",
+        "content": "Java is a high-level, object-oriented programming language used to develop different types of applications.",
+        "takeaways": [
+          "JVM, JRE, and JDK",
+          "Main method structure",
+          "Write once, run anywhere"
+        ]
+      },
+      {
+        "id": "java-l2",
+        "title": "Lesson 02: Variables and Data Types",
+        "duration": "20 min",
+        "content": "Variables are used to store data in a Java program. Java provides primitive types such as int, double, char, and boolean.",
+        "takeaways": [
+          "Primitive vs reference types",
+          "Type casting",
+          "Naming conventions"
+        ]
+      },
+      {
+        "id": "java-l3",
+        "title": "Lesson 03: Conditional Statements",
+        "duration": "21 min",
+        "content": "Conditional statements are used to make decisions in a Java program based on different conditions.",
+        "takeaways": [
+          "if, else-if, and else",
+          "Switch expressions",
+          "Logical operators"
+        ]
+      },
+      {
+        "id": "java-l4",
+        "title": "Lesson 04: Loops in Java",
+        "duration": "24 min",
+        "content": "Loops allow you to execute a block of code repeatedly while a condition holds true.",
+        "takeaways": [
+          "for and enhanced for-each",
+          "while and do-while",
+          "break and continue"
+        ]
+      }
+    ],
+    "price": 599
+  }
+]

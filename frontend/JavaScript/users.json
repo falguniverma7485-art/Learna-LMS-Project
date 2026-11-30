@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usr-stu-1",
+    "name": "Gaurav Kumar",
+    "email": "gaurav@learna.edu",
+    "password": "123",
+    "role": "user",
+    "enrolledCourseIds": [
+      "CS101",
+      "CS202",
+      "CS303"
+    ],
+    "completedLessons": []
+  },
+  {
+    "id": "usr-stu-2",
+    "name": "Rahul Sharma",
+    "email": "rahul@learna.edu",
+    "password": "123",
+    "role": "user",
+    "enrolledCourseIds": [
+      "CS101",
+      "CS202"
+    ],
+    "completedLessons": []
+  },
+  {
+    "id": "usr-stu-3",
+    "name": "Priya Singh",
+    "email": "priya@learna.edu",
+    "password": "123",
+    "role": "user",
+    "enrolledCourseIds": [
+      "CS101",
+      "CS303"
+    ],
+    "completedLessons": []
+  },
+  {
+    "id": "usr-adm-1",
+    "name": "Instructor Dhairya",
+    "email": "dhairya@learna.edu",
+    "password": "123",
+    "role": "admin",
+    "specialization": "MERN Stack & Web Development Core Modules",
+    "bio": "Passionate instructor delivering MERN stack, DSA, and full-stack web development core modules."
+  },
+  {
+    "id": "usr-adm-2",
+    "name": "Mr. Akash Gupta",
+    "email": "akash@learna.edu",
+    "password": "123",
+    "role": "admin",
+    "specialization": "Fullstack Web Architecture",
+    "bio": "Senior instructor focused on HTML5, CSS layouts, and frontend engineering."
+  }
+]

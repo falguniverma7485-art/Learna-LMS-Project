@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sub-1",
+    "assignmentId": "asg-1",
+    "studentId": "usr-stu-1",
+    "studentName": "Gaurav Kumar",
+    "fileName": "Gaurav_HTML_Assignment.zip",
+    "submittedOn": "2026-09-18",
+    "status": "Evaluated",
+    "marks": 8,
+    "maxMarks": 10,
+    "feedback": "Clean semantic structure and readable indentation."
+  },
+  {
+    "id": "sub-2",
+    "assignmentId": "asg-1",
+    "studentId": "usr-stu-2",
+    "studentName": "Rahul Sharma",
+    "fileName": "Rahul_HTML_Portfolio.zip",
+    "submittedOn": "2026-09-19",
+    "status": "Evaluated",
+    "marks": 9,
+    "maxMarks": 10,
+    "feedback": "Great form accessibility and clean layout."
+  },
+  {
+    "id": "sub-3",
+    "assignmentId": "asg-1",
+    "studentId": "usr-stu-3",
+    "studentName": "Priya Singh",
+    "fileName": "Priya_HTML_Task.zip",
+    "submittedOn": "2026-09-19",
+    "status": "Pending",
+    "marks": null,
+    "maxMarks": 10,
+    "feedback": ""
+  },
+  {
+    "id": "sub-4",
+    "assignmentId": "asg-3",
+    "studentId": "usr-stu-1",
+    "studentName": "Gaurav Kumar",
+    "fileName": "Gaurav_BinarySearch.cpp",
+    "submittedOn": "2026-09-29",
+    "status": "Evaluated",
+    "marks": 18,
+    "maxMarks": 20,
+    "feedback": "Optimal O(log n) solution; handle empty array edge case."
+  }
+]
