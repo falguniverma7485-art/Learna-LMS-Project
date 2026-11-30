@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Sign Up — Learna LMS</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+  <style>
+    .auth-hint { display:block; margin-top:5px; color:var(--text-muted); font-size:.75rem; }
+    .validation-error { display:block; min-height:0; margin-top:5px; color:#d93025; font-size:.78rem; }
+    .form-input.input-invalid { border-color:#d93025 !important; }
+    .form-input.input-valid { border-color:#198754 !important; }
+    .password-rules { margin-top:10px; padding:12px 14px; border-radius:12px; background:#f5f2ff; font-size:.78rem; }
+    .password-rules p { margin:0 0 7px; color:#443080; font-weight:600; }
+    .password-rules ul { list-style:none; margin:0; padding:0; display:grid; gap:5px; }
+    .password-rules li { color:#d93025; }
+    .password-rules li::before { content:"✗ "; font-weight:700; }
+    .password-rules li.valid { color:#198754; }
+    .password-rules li.valid::before { content:"✓ "; }
+  </style>
+
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-hero">
+      <div>
+        <a href="index.html" class="brand" style="color:#fff;">
+          <span class="brand-mark" style="background:rgba(255,255,255,0.2);box-shadow:none;">L</span>
+          <span>Learna LMS</span>
+        </a>
+        <h1>Learn Smarter. Manage Better.</h1>
+        <p style="opacity:0.92;font-size:0.93rem;">
+          Sign in or register to access your User or Admin portal powered by our REST-style API &amp; JSON data store.
+        </p>
+        <ul style="list-style:none;display:grid;gap:10px;margin-top:22px;font-size:0.88rem;opacity:0.95;">
+          <li>&#10003; User Portal: Courses, Lessons, Assignments &amp; Progress</li>
+          <li>&#10003; Admin Portal: Course CRUD, Grading &amp; Profile</li>
+          <li>&#10003; Live API &amp; JSON Inspector built right in</li>
+        </ul>
+      </div>
+      <div style="margin-top:26px;padding:16px;border-radius:16px;background:rgba(255,255,255,0.14);font-size:0.82rem;position:relative;z-index:1;">
+        <strong style="display:block;margin-bottom:5px;">Demo Accounts (Password: 123)</strong>
+        <div>User (Student): <strong>gaurav@learna.edu</strong></div>
+        <div>Admin (Instructor): <strong>dhairya@learna.edu</strong></div>
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <div>
+          <h2 id="authHeading" style="font-size:1.38rem;font-weight:700;">Welcome Back</h2>
+          <p id="authSubtext" class="section-subtitle">Sign in to open the User portal</p>
+        </div>
+        <a href="index.html" class="btn btn-outline btn-sm">&larr; Home</a>
+      </div>
+
+      <div class="role-switch" role="tablist">
+        <button type="button" class="role-btn active" id="roleUserBtn">User (Student)</button>
+        <button type="button" class="role-btn" id="roleAdminBtn">Admin (Instructor)</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <div class="form-group" id="nameGroup" style="display:none;">
+          <label class="form-label" for="authName">Full Name</label>
+          <input class="form-input" type="text" id="authName"
+                 placeholder="e.g., Ananya Singh" minlength="2" maxlength="60"
+                 autocomplete="name" />
+          <small class="auth-hint">Use letters, spaces, hyphens or apostrophes only.</small>
+          <small class="validation-error" id="nameError" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="authEmail">Email Address</label>
+          <input class="form-input" type="email" id="authEmail"
+                 placeholder="example@gmail.com" required maxlength="254"
+                 autocomplete="email" />
+          <small class="validation-error" id="emailError" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="authPassword">Password</label>
+          <input class="form-input" type="password" id="authPassword"
+                 placeholder="Enter password" required maxlength="64"
+                 autocomplete="current-password" />
+          <div class="password-rules" id="passwordRules" style="display:none;">
+            <p>Password must contain:</p>
+            <ul>
+              <li id="ruleLength">8–64 characters</li>
+              <li id="ruleUpper">At least one uppercase letter (A–Z)</li>
+              <li id="ruleLower">At least one lowercase letter (a–z)</li>
+              <li id="ruleNumber">At least one number (0–9)</li>
+              <li id="ruleSpecial">At least one special character (!@#$...)</li>
+              <li id="ruleSpace">No spaces</li>
+            </ul>
+          </div>
+          <small class="validation-error" id="passwordError" aria-live="polite"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In as User</button>
+      </form>
+
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button type="button" class="btn btn-secondary btn-sm btn-block" id="demoUserBtn">Demo User</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-block" id="demoAdminBtn">Demo Admin</button>
+      </div>
+
+      <p style="text-align:center;margin-top:20px;font-size:0.85rem;color:var(--text-muted);">
+        <span id="togglePrompt">New to Learna LMS?</span>
+        <button type="button" id="toggleModeBtn" style="background:none;border:none;color:var(--primary);font-weight:600;cursor:pointer;margin-left:4px;">Create Account</button>
+      </p>
+    </section>
+  </main>
+
+  <script src="../JavaScript/seed-bundle.js"></script>
+  <script src="../JavaScript/endpoints.js"></script>
+  <script src="../JavaScript/api.js"></script>
+  <script>
+    (async function () {
+      await LMSApi.init('../JavaScript/');
+      LMSApi.mountApiDrawer('../JavaScript/');
+
+      const existing = LMSApi.getSession();
+      if (existing) {
+        window.location.href = existing.role === 'admin' ? 'admin/admin.html' : 'user/user.html';
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      let role = params.get('role') === 'admin' ? 'admin' : 'user';
+      let isSignup = params.get('mode') === 'signup';
+
+      const roleUserBtn = document.getElementById('roleUserBtn');
+      const roleAdminBtn = document.getElementById('roleAdminBtn');
+      const nameGroup = document.getElementById('nameGroup');
+      const authHeading = document.getElementById('authHeading');
+      const authSubtext = document.getElementById('authSubtext');
+      const authSubmitBtn = document.getElementById('authSubmitBtn');
+      const togglePrompt = document.getElementById('togglePrompt');
+      const toggleModeBtn = document.getElementById('toggleModeBtn');
+      const authName = document.getElementById('authName');
+      const authEmail = document.getElementById('authEmail');
+      const authPassword = document.getElementById('authPassword');
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const passwordError = document.getElementById('passwordError');
+      const passwordRules = document.getElementById('passwordRules');
+
+      // Accept alphabetic names with single spaces, hyphens or apostrophes.
+      // This checks format only; it cannot prove a person's real-world identity.
+      function validateName(showMessage = true) {
+        const value = authName.value.trim();
+        const namePattern = /^\p{L}+(?:[ '-]\p{L}+)*$/u;
+        const valid = value.length >= 2 && value.length <= 60 && namePattern.test(value);
+        authName.classList.toggle('input-invalid', !valid && value.length > 0);
+        authName.classList.toggle('input-valid', valid);
+        nameError.textContent = (!valid && showMessage && value)
+          ? 'Enter a name using letters only. Spaces, hyphens and apostrophes are allowed.'
+          : '';
+        return valid;
+      }
+
+      function validateEmail(showMessage = true) {
+        const value = authEmail.value.trim();
+        // Requires local part, @, a domain and a 2+ letter suffix.
+        const emailPattern = /^[A-Z0-9](?:[A-Z0-9._%+-]*[A-Z0-9])?@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)*\.[A-Z]{2,}$/i;
+        const valid = value.length <= 254 && emailPattern.test(value) &&
+          !value.includes('..') && !value.split('@')[0].startsWith('.') &&
+          !value.split('@')[0].endsWith('.');
+        authEmail.classList.toggle('input-invalid', !valid && value.length > 0);
+        authEmail.classList.toggle('input-valid', valid);
+        emailError.textContent = (!valid && showMessage && value)
+          ? 'Enter a valid email address, for example student@gmail.com.'
+          : '';
+        return valid;
+      }
+
+      function validatePassword(showMessage = true) {
+        const value = authPassword.value;
+        const checks = {
+          ruleLength: value.length >= 8 && value.length <= 64,
+          ruleUpper: /[A-Z]/.test(value),
+          ruleLower: /[a-z]/.test(value),
+          ruleNumber: /[0-9]/.test(value),
+          ruleSpecial: /[^A-Za-z0-9\s]/.test(value),
+          ruleSpace: !/\s/.test(value)
+        };
+        Object.entries(checks).forEach(([id, passed]) => {
+          document.getElementById(id).classList.toggle('valid', passed);
+        });
+        const valid = Object.values(checks).every(Boolean);
+        authPassword.classList.toggle('input-invalid', !valid && value.length > 0);
+        authPassword.classList.toggle('input-valid', valid);
+        passwordError.textContent = (!valid && showMessage && value)
+          ? 'Password does not meet all the requirements shown above.'
+          : '';
+        return valid;
+      }
+
+      function updateValidationMode() {
+        const signup = isSignup;
+        authName.required = signup;
+        authEmail.required = true;
+        authPassword.required = true;
+        passwordRules.style.display = signup ? 'block' : 'none';
+        authPassword.autocomplete = signup ? 'new-password' : 'current-password';
+        nameError.textContent = '';
+        emailError.textContent = '';
+        passwordError.textContent = '';
+        [authName, authEmail, authPassword].forEach(input =>
+          input.classList.remove('input-invalid', 'input-valid')
+        );
+        if (!signup) {
+          Object.keys({
+            ruleLength: 1, ruleUpper: 1, ruleLower: 1,
+            ruleNumber: 1, ruleSpecial: 1, ruleSpace: 1
+          }).forEach(id => document.getElementById(id).classList.remove('valid'));
+        }
+      }
+
+      authName.addEventListener('input', () => validateName());
+      authEmail.addEventListener('input', () => validateEmail());
+      authPassword.addEventListener('input', () => {
+        if (isSignup) validatePassword();
+      });
+
+
+      function updateUI() {
+        roleUserBtn.classList.toggle('active', role === 'user');
+        roleAdminBtn.classList.toggle('active', role === 'admin');
+        nameGroup.style.display = isSignup ? 'block' : 'none';
+        authHeading.textContent = isSignup ? 'Create Account' : 'Welcome Back';
+        authSubtext.textContent = isSignup ? `Register a new ${role} account` : `Sign in to open the ${role === 'admin' ? 'Admin' : 'User'} portal`;
+        authSubmitBtn.textContent = `${isSignup ? 'Sign Up' : 'Sign In'} as ${role === 'admin' ? 'Admin' : 'User'}`;
+        togglePrompt.textContent = isSignup ? 'Already have an account?' : 'New to Learna LMS?';
+        toggleModeBtn.textContent = isSignup ? 'Sign In' : 'Create Account';
+        authEmail.placeholder = role === 'admin' ? 'dhairya@learna.edu' : 'gaurav@learna.edu';
+        updateValidationMode();
+      }
+
+      roleUserBtn.addEventListener('click', () => { role = 'user'; updateUI(); });
+      roleAdminBtn.addEventListener('click', () => { role = 'admin'; updateUI(); });
+      toggleModeBtn.addEventListener('click', () => { isSignup = !isSignup; updateUI(); });
+
+      document.getElementById('demoUserBtn').addEventListener('click', async () => {
+        const res = await LMSApi.request('POST', '/api/auth/login', { email: 'gaurav@learna.edu', password: '123', role: 'user' }, './');
+        if (res.ok) { LMSApi.toast(res.message, 'success'); setTimeout(() => window.location.href = 'user/user.html', 320); }
+      });
+
+      document.getElementById('demoAdminBtn').addEventListener('click', async () => {
+        const res = await LMSApi.request('POST', '/api/auth/login', { email: 'dhairya@learna.edu', password: '123', role: 'admin' }, './');
+        if (res.ok) { LMSApi.toast(res.message, 'success'); setTimeout(() => window.location.href = 'admin/admin.html', 320); }
+      });
+
+      document.getElementById('authForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const email = authEmail.value.trim();
+        const password = authPassword.value; // Do not trim passwords; spaces are meaningful input.
+        const name = authName.value.trim();
+
+        const emailValid = validateEmail();
+        const nameValid = !isSignup || validateName();
+        // Strong password rules apply to account creation. Existing demo accounts
+        // use the documented legacy password "123", so login checks credentials via API.
+        const passwordValid = isSignup ? validatePassword() : password.length > 0;
+
+        if (!emailValid || !nameValid || !passwordValid) {
+          LMSApi.toast('Please correct the highlighted fields before continuing.', 'error');
+          return;
+        }
+
+        const ep = isSignup ? '/api/auth/signup' : '/api/auth/login';
+        const res = await LMSApi.request('POST', ep, { name, email, password, role }, './');
+
+        if (!res.ok) {
+          LMSApi.toast(res.message, 'error');
+          return;
+        }
+
+        LMSApi.toast(res.message, 'success');
+        setTimeout(() => {
+          window.location.href = res.data.role === 'admin'
+            ? 'admin/admin.html'
+            : 'user/user.html';
+        }, 320);
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

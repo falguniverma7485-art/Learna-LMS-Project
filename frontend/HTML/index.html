@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learna | Learning Management System</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+</head>
+<body>
+  <!-- Unified Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">L</span>
+        <span>Learning Management System</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+      <div class="nav-user" id="landingNavActions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="login.html?mode=signup" class="btn btn-primary btn-sm">Get Started</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="fade-view">
+    <!-- HERO -->
+    <section class="landing-hero">
+      <div>
+        <div class="welcome-badge">&#10024; Your learning journey starts here</div>
+        <h1>Learn. <span>Grow.</span> Achieve.</h1>
+        <p class="hero-description">
+          Discover a smarter way to learn. Explore courses, build valuable skills, and track your progress — all in one place.
+        </p>
+        <div class="landing-hero-btns">
+          <a href="login.html?mode=signup" class="btn btn-primary">Start Learning <span>&rarr;</span></a>
+          <a href="#courses" class="btn btn-secondary">Explore Courses</a>
+        </div>
+        <div class="student-info">
+          <div class="avatars">
+            <div class="avatar">A</div>
+            <div class="avatar">R</div>
+            <div class="avatar">S</div>
+            <div class="avatar">+</div>
+          </div>
+          <div>
+            <strong>10,000+ Students</strong>
+            <small>learning with Learning Management System</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="floating-card card-one">
+          <div class="floating-icon purple">&#128218;</div>
+          <div><strong>100+</strong><small>Courses</small></div>
+        </div>
+
+        <div class="learning-card">
+          <div class="card-top" style="margin-bottom:16px;">
+            <div>
+              <small>PLATFORM HIGHLIGHTS</small>
+              <h3>All-in-One LMS &#128640;</h3>
+            </div>
+            <span class="badge badge-primary">Live</span>
+          </div>
+          <div style="display:grid;gap:10px;">
+            <a href="login.html" class="course-preview-box" style="margin-top:0;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="floating-icon purple">&#127891;</div>
+                <div>
+                  <strong style="display:block;font-size:0.88rem;">Student Learning Portal</strong>
+                  <small style="font-size:0.74rem;color:var(--text-muted);">Interactive lessons &amp; assignments</small>
+                </div>
+              </div>
+              <span style="color:var(--primary);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="login.html?role=admin" class="course-preview-box" style="margin-top:0;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="floating-icon green">&#128104;&#8205;&#127979;</div>
+                <div>
+                  <strong style="display:block;font-size:0.88rem;">Instructor Admin Panel</strong>
+                  <small style="font-size:0.74rem;color:var(--text-muted);">Course CRUD &amp; instant grading</small>
+                </div>
+              </div>
+              <span style="color:var(--primary);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="#features" class="course-preview-box" style="margin-top:0;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="floating-icon purple">&#9889;</div>
+                <div>
+                  <strong style="display:block;font-size:0.88rem;">Modular API &amp; JSON Store</strong>
+                  <small style="font-size:0.74rem;color:var(--text-muted);">Clean 4-member frontend architecture</small>
+                </div>
+              </div>
+              <span style="color:var(--primary);font-weight:700;">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="floating-card card-two">
+          <div class="floating-icon green">&#11088;</div>
+          <div><strong>4.9 / 5</strong><small>Student Rated</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="landing-section">
+      <div class="grid-4 stagger">
+        <div class="card stat-card card-hover">
+          <div class="stat-icon">&#128214;</div>
+          <div><div class="stat-value" data-count="100+">100+</div><div class="stat-label">Learning Resources</div></div>
+        </div>
+        <div class="card stat-card card-hover">
+          <div class="stat-icon">&#127891;</div>
+          <div><div class="stat-value" data-count="10K+">10K+</div><div class="stat-label">Active Students</div></div>
+        </div>
+        <div class="card stat-card card-hover">
+          <div class="stat-icon">&#128104;&#8205;&#127979;</div>
+          <div><div class="stat-value" data-count="50+">50+</div><div class="stat-label">Expert Instructors</div></div>
+        </div>
+        <div class="card stat-card card-hover">
+          <div class="stat-icon">&#11088;</div>
+          <div><div class="stat-value" data-count="4.9/5">4.9/5</div><div class="stat-label">Student Rating</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR CATEGORIES -->
+    <section class="landing-section" id="courses">
+      <div class="section-header">
+        <div>
+          <span class="section-label">LEARN ANYTHING</span>
+          <h2 class="section-title" style="font-size:1.7rem;">Explore Popular Categories</h2>
+        </div>
+        <a href="login.html" class="btn btn-secondary btn-sm">View All &rarr;</a>
+      </div>
+      <div class="grid-4 stagger">
+        <a href="login.html" class="category-card">
+          <div class="category-icon purple-bg">&#128187;</div>
+          <h3>Web Development</h3>
+          <p>Learn HTML, CSS, JavaScript and modern web development.</p>
+          <span class="cat-link">12 Courses &rarr;</span>
+        </a>
+        <a href="login.html" class="category-card">
+          <div class="category-icon blue-bg">&#9749;</div>
+          <h3>Programming</h3>
+          <p>Improve your coding skills with practical programming courses.</p>
+          <span class="cat-link">18 Courses &rarr;</span>
+        </a>
+        <a href="login.html" class="category-card">
+          <div class="category-icon pink-bg">&#128272;</div>
+          <h3>Cyber Security</h3>
+          <p>Explore network security, ethical hacking and digital security.</p>
+          <span class="cat-link">10 Courses &rarr;</span>
+        </a>
+        <a href="login.html" class="category-card">
+          <div class="category-icon orange-bg">&#129302;</div>
+          <h3>Artificial Intelligence</h3>
+          <p>Discover machine learning, AI concepts and intelligent systems.</p>
+          <span class="cat-link">15 Courses &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="landing-section" id="features">
+      <div class="features-layout">
+        <div>
+          <span class="section-label">WHY LEARNING MANAGEMENT SYSTEM?</span>
+          <h2 class="section-title" style="font-size:1.85rem;line-height:1.22;margin-bottom:14px;">Everything You Need To Learn Better.</h2>
+          <p class="section-subtitle" style="font-size:0.95rem;">
+            A simple and engaging learning experience designed to help students stay consistent, track progress and achieve their goals.
+          </p>
+        </div>
+        <div style="display:grid;gap:16px;">
+          <div class="feature-item">
+            <div class="feature-icon">&#127919;</div>
+            <div><h3 style="font-size:1.02rem;margin-bottom:4px;">Track Your Progress</h3><p class="section-subtitle">Monitor your learning journey and stay motivated.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">&#128218;</div>
+            <div><h3 style="font-size:1.02rem;margin-bottom:4px;">Learn at Your Pace</h3><p class="section-subtitle">Access learning resources whenever you need them.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">&#127942;</div>
+            <div><h3 style="font-size:1.02rem;margin-bottom:4px;">Achieve Your Goals</h3><p class="section-subtitle">Complete courses and build valuable skills.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / ABOUT -->
+    <section class="landing-section" id="about">
+      <div class="cta-box">
+        <span style="font-size:0.76rem;font-weight:700;letter-spacing:0.1em;opacity:0.9;">READY TO START?</span>
+        <h2>Your Learning Journey Starts Today.</h2>
+        <p>Join thousands of students and start building your future with Learna LMS.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <a href="login.html?mode=signup" class="btn btn-white">Create Your Account &rarr;</a>
+          <a href="login.html?role=admin" class="btn btn-hero-outline">Admin / Instructor Login</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="brand" style="font-size:1rem;">
+        <span class="brand-mark" style="width:32px;height:32px;font-size:0.88rem;">L</span>
+        <span>Learning Management System</span>
+      </div>
+      <p class="section-subtitle">&copy; 2026 LearningManagementSystem. Learning made simple.</p>
+    </div>
+  </footer>
+
+  <script src="../JavaScript/seed-bundle.js"></script>
+  <script src="../JavaScript/endpoints.js"></script>
+  <script src="../JavaScript/api.js"></script>
+  <script>
+    (async function () {
+      await LMSApi.init('../JavaScript/');
+      LMSApi.mountApiDrawer('../JavaScript/');
+
+      document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+      });
+
+      const sess = LMSApi.getSession();
+      if (sess) {
+        const portalHref = sess.role === 'admin' ? 'admin/admin.html' : 'user/user.html';
+        document.getElementById('landingNavActions').innerHTML = `
+          <a href="${portalHref}" class="btn btn-secondary btn-sm">Hi, ${sess.name.split(' ')[0]}</a>
+          <button type="button" class="btn btn-primary btn-sm" id="landingLogoutBtn">Logout</button>
+          <button type="button" class="menu-toggle" id="menuToggleLogged" aria-label="Menu">&#9776;</button>
+        `;
+        document.getElementById('landingLogoutBtn').addEventListener('click', async () => {
+          await LMSApi.request('POST', '/api/auth/logout', {}, './');
+          window.location.reload();
+        });
+        document.getElementById('menuToggleLogged').addEventListener('click', () => {
+          document.getElementById('navLinks').classList.toggle('open');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

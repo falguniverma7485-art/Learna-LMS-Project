@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Portal — Learna LMS</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+</head>
+<body>
+  <!-- MEMBER 2: Complete User / Student Portal -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <button type="button" class="brand" data-tab="dashboard">
+        <span class="brand-mark">L</span>
+        <span>Learna LMS</span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <button type="button" class="nav-link active" data-tab="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-tab="courses">Courses &amp; Lessons</button>
+        <button type="button" class="nav-link" data-tab="assignments">Assignments</button>
+        <button type="button" class="nav-link" data-tab="progress">Progress &amp; Results</button>
+      </nav>
+      <div class="nav-user">
+        <div class="user-chip">
+          <div class="user-avatar" id="navAvatar">GK</div>
+          <div class="user-meta">
+            <span class="user-name" id="navUserName">Student</span>
+            <span class="user-role">User</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: Dashboard -->
+    <section id="tab-dashboard" class="fade-view">
+      <div class="hero-banner">
+        <div>
+          <h1 id="welcomeHeading">Welcome back!</h1>
+          <p>Continue your Web Development, DSA, and Java lessons, submit assignments, and watch your progress climb.</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-white" data-tab="courses">Explore Courses</button>
+          <button type="button" class="btn btn-hero-outline" data-tab="assignments">My Assignments</button>
+        </div>
+      </div>
+
+      <div class="grid-4 stagger" id="userStats" style="margin-bottom:26px;"></div>
+
+      <div class="grid-main-side">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">My Enrolled Courses</h2>
+              <p class="section-subtitle">Pick up right where you left off</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-tab="courses">Browse All</button>
+          </div>
+          <div id="enrolledGrid" class="grid-2 stagger"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Recent Evaluations</h2>
+            <button type="button" class="btn btn-secondary btn-sm" data-tab="progress">Full Report</button>
+          </div>
+          <div id="recentEvaluations" style="display:grid;gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Courses & Interactive Lessons -->
+    <section id="tab-courses" class="fade-view" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" style="font-size:1.55rem;">Courses &amp; Lessons</h1>
+          <p class="section-subtitle">Enroll in courses, read interactive lessons, and track completion</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="search" id="courseSearch" class="form-input" placeholder="Search courses..." style="width:210px;" />
+          <select id="categoryFilter" class="form-select" style="width:180px;">
+            <option value="all">All Categories</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Programming">Programming</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="grid-3 stagger" style="margin-bottom:26px;"></div>
+
+      <div id="lessonViewer" class="card fade-view" style="display:none;">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-primary" id="viewerBadge">Category</span>
+            <h2 class="section-title" id="viewerTitle" style="margin-top:6px;">Course Title</h2>
+            <p class="section-subtitle" id="viewerDesc"></p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="closeViewerBtn">Close Viewer</button>
+        </div>
+        <div style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:6px;">
+            <span style="color:var(--text-muted);">Course Completion</span>
+            <strong style="color:var(--primary);" id="viewerPctText">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="viewerPctBar" style="width:0%;"></div></div>
+        </div>
+        <div class="grid-main-side">
+          <div id="lessonBody" style="background:var(--bg);border-radius:var(--radius-md);padding:22px;border:1px solid var(--border);"></div>
+          <div>
+            <h3 style="font-size:0.95rem;font-weight:600;margin-bottom:12px;">Lesson Playlist</h3>
+            <div id="lessonList" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Assignments -->
+    <section id="tab-assignments" class="fade-view" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" style="font-size:1.55rem;">My Assignments</h1>
+          <p class="section-subtitle">View deadlines, submit your files, and check instructor feedback</p>
+        </div>
+      </div>
+      <div id="assignmentsGrid" class="grid-2 stagger"></div>
+    </section>
+
+    <!-- TAB 4: Progress & Results -->
+    <section id="tab-progress" class="fade-view" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" style="font-size:1.55rem;">Progress &amp; Results</h1>
+          <p class="section-subtitle">Animated performance summary across lessons and evaluated assignments</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="printBtn">Print Report</button>
+      </div>
+
+      <div class="grid-main-side" style="margin-bottom:24px;">
+        <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;">
+          <div class="ring-wrap">
+            <svg width="138" height="138" viewBox="0 0 138 138">
+              <circle cx="69" cy="69" r="56" fill="none" stroke="#f1effe" stroke-width="12" />
+              <circle id="scoreRing" cx="69" cy="69" r="56" fill="none" stroke="url(#userRingGrad)" stroke-width="12"
+                stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86"
+                style="transition:stroke-dashoffset 0.9s cubic-bezier(0.22,1,0.36,1);" />
+              <defs>
+                <linearGradient id="userRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6845f5" />
+                  <stop offset="100%" stop-color="#9258f7" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="ring-label">
+              <strong id="ringScore">0%</strong>
+              <span>Avg Marks</span>
+            </div>
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <span class="badge badge-primary" id="gpaPill">GPA 0.00</span>
+            <h2 class="section-title" style="margin-top:8px;">Academic Standing</h2>
+            <p class="section-subtitle" id="standingNote" style="margin-bottom:12px;"></p>
+            <div id="progressQuickMeta" style="display:flex;gap:16px;flex-wrap:wrap;font-size:0.84rem;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:14px;">Course Completion</h2>
+          <div id="progressCourseBars" style="display:grid;gap:14px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Evaluation Gradebook</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Assignment</th><th>Course</th><th>File</th><th>Status</th><th>Marks</th><th>Feedback</th></tr></thead>
+            <tbody id="gradebookBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Course Payment Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="section-title">Course Checkout</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="closeCheckoutModal">&times;</button>
+      </div>
+      <div style="padding:14px 16px;border-radius:14px;background:var(--surface-soft);margin-bottom:16px;">
+        <div style="font-size:0.76rem;color:var(--primary);font-weight:600;" id="chkCourseId">CS202</div>
+        <div style="font-weight:700;font-size:1rem;" id="chkCourseTitle">Course Title</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+          <span style="font-size:0.84rem;color:var(--text-muted);">Payable Amount</span>
+          <strong style="font-size:1.15rem;color:var(--primary);" id="chkAmount">₹799</strong>
+        </div>
+      </div>
+      <form id="checkoutForm">
+        <input type="hidden" id="chkCourseIdInput" />
+        <div class="form-group">
+          <label class="form-label" for="chkMethod">Payment Method</label>
+          <select class="form-select" id="chkMethod">
+            <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+            <option value="Card">Debit / Credit Card</option>
+            <option value="NetBanking">Net Banking</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="chkRef">UPI ID / Card Last 4 Digits</label>
+          <input class="form-input" type="text" id="chkRef" placeholder="e.g., gaurav@upi or 4242" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="chkCoupon">Coupon Code (optional — try LEARN20)</label>
+          <input class="form-input" type="text" id="chkCoupon" placeholder="LEARN20 for 20% off" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="chkPayBtn">Pay &amp; Enroll Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Submit Assignment Modal -->
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="section-title" id="submitModalTitle">Submit Assignment</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="closeSubmitModal">&times;</button>
+      </div>
+      <form id="submitAssignmentForm">
+        <input type="hidden" id="submitAsgId" />
+        <div class="form-group">
+          <label class="form-label" for="submitFileName">Submission File Name / Repo Link</label>
+          <input class="form-input" type="text" id="submitFileName" placeholder="e.g., Gaurav_Flexbox_Assignment.zip" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit via API</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../JavaScript/seed-bundle.js"></script>
+  <script src="../JavaScript/endpoints.js"></script>
+  <script src="../JavaScript/api.js"></script>
+  <script src="../JavaScript/user.js"></script>
+</body>
+</html>
